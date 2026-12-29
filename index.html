@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#086499">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="理科奇遇岛 · 在手机上开启一场动手冒险">
+<link rel="icon" href="data:,">
+<title>理科奇遇岛 · 动手冒险版</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(22px,6vh,60px) 24px;background:radial-gradient(ellipse at 52% 57%,#119497,transparent 65%),linear-gradient(157deg,#073660 5%,#075982 49%,#09436c);background-attachment:fixed}
+main{position:relative;width:min(100%,385px);text-align:center}
+h1{font-size:clamp(34px,10vw,48px);line-height:1.16;margin:4px 0 12px;letter-spacing:.03em;color:#fff0b3;font-weight:950;text-shadow:0 3px 0 #914a20,0 5px 0 #123854,0 7px 10px #023354}
+p{margin:0}#brand{color:#b8f5f2;font-size:1rem;letter-spacing:.32em;text-indent:.32em;font-weight:650}
+.art{display:block;margin:0 auto 18px;width:min(100%,32vh);min-width:174px;overflow:visible}
+#boat{transform-origin:145px 160px;animation:sail 3.6s ease-in-out infinite}#swell{animation:roll 5s ease-in-out infinite}
+@keyframes sail{0%,100%{transform:translateY(-3px) rotate(-3deg)}50%{transform:translateY(3px) rotate(3deg)}}@keyframes roll{50%{transform:translateX(9px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#info{margin-top:30px;font-size:1.05rem;font-weight:700}#detail{font-size:.92rem;color:#dff8fc;margin:7px auto 0;min-height:1.6em;max-width:22em}
+#bar{margin:13px auto;width:81%;height:12px;box-shadow:inset 0 2px 3px #002b45;border:1px solid #89dfe788;background:#063c60;border-radius:20px;padding:2px}
+#fill{height:100%;width:0;transition:width .15s linear;background:linear-gradient(180deg,#fff3ac,#ffc347);border-radius:20px}
+button,input{font:inherit;border-radius:14px;width:100%;min-height:48px;padding:12px 14px;display:block;margin:12px 0 0}
+input{background:#052d50a6;border:1px solid #a5f8fa;color:white;line-height:1.3;outline-offset:3px}input::placeholder{color:#cbebf1}
+button{border:1px solid #ffe990;box-shadow:0 4px #bb661b;background:linear-gradient(#ffe891,#ffb83f);color:#4d2a0b;font-weight:800;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 2px #bb661b}
+[hidden]{display:none!important}form{margin:16px 0 0}form[hidden]{display:none}
+@media(max-height:600px){body{padding:20px}.art{min-width:auto;width:min(160px,29vh);margin-bottom:4px}h1{font-size:30px}#info{margin-top:14px}}
+@media(max-height:480px) and (orientation:landscape){main{width:min(100%,790px);padding-left:43%}.art{position:absolute;left:1%;top:50%;transform:translateY(-50%);width:40%}form{display:flex;gap:10px}button{width:auto;min-width:100px;flex-shrink:0;margin:8px auto 0}input{margin-top:8px;min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<svg class="art" viewBox="0 0 300 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#73ddfc"/><stop offset=".75" stop-color="#cffff0"/><stop offset="1" stop-color="#f6e99b"/></linearGradient>
+  <linearGradient id="sail" x2="1" y2=".6"><stop stop-color="#fffcdf"/><stop offset="1" stop-color="#ffe193"/></linearGradient>
+  <clipPath id="dawn"><path d="M55 165a100 100 0 1 1 190 0Z"/></clipPath>
+ </defs>
+ <circle cx="150" cy="113" r="101" fill="none" stroke="#d5ffff" stroke-opacity=".42" stroke-width="2" stroke-dasharray="3 7"/>
+ <g clip-path="url(#dawn)"><path fill="url(#sky)" d="M31 10h240v162H31z"/><circle cx="202" cy="74" r="35" fill="#ffde7c" stroke="#fffbc8" stroke-width="9"/>
+ <path fill="#fbffef" d="M23 98q8-12 26-11 9-23 33-8 22-9 36 14zM184 101q8-12 24-11 13-34 42-9l24 20z"/>
+ <path d="M15 164q18-69 52-43 14-34 33-1l39 41 40-26 24 11 32-30 38 43v14H14Z" fill="#4dae91"/>
+ <path d="M25 136l49-3 22 11 53 16 131-30v40H29z" fill="#15887f"/>
+ </g>
+ <g fill="none" stroke="#0d5378" stroke-width="3.7" stroke-linecap="round"><path d="M74 65q7-1 11 5 3-6 10-8M98 44q6 1 10 7 3-6 9-7"/></g>
+ <g id="boat" stroke="#583d29" stroke-linejoin="round" stroke-width="3">
+  <path d="M145 34h6v129h-6z" fill="#b66026"/><path d="M151 36l39 9-39 11Z" fill="#fa5540"/>
+  <path d="M160 63q14 30 54 66l-54 4Z" fill="#fffbed"/>
+  <path d="M138 52q-5 42-58 76l58 5z" fill="url(#sail)"/><path d="M88 123l44 4v-13z" fill="#ffc047" stroke="none"/>
+  <rect x="113" y="137" width="55" height="24" rx="3" fill="#fff4bc"/>
+  <path d="M69 147q69 15 166-5l-32 36H95z" fill="#be5d25"/>
+  <path d="M69 147q69 15 166-5l-9 12q-95 16-147 4Z" fill="#ffbd43"/>
+ </g>
+ <g id="swell" fill="none" stroke-linecap="round"><path d="M22 167Q43 155 72 169T125 169T186 169T247 169Q260 176 275 165" stroke="#27cbbc" stroke-width="15"/>
+ <path d="M16 161q29-10 56 2t53 0t61 0t61 0q13 7 35-5" stroke="#c8ffef" stroke-width="5"/>
+ <path d="M53 187q17-9 40-2t61 0t63 1l21-4M107 200h53m14-1h7" stroke="#62e8df" stroke-width="5"/></g>
+ <path d="M43 43l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM256 76l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#ffe788"/>
+</svg>
+<h1>理科奇遇岛</h1><p id="brand">动手冒险版</p>
+<section aria-live="polite"><p id="info">正在准备出航</p><div id="bar" hidden role="progressbar" aria-label="下载游戏" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div><p id="detail"></p></section>
+<form hidden id="mail"><input type="password" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" id="link" aria-label="完整试玩链接或邀请码" placeholder="粘贴完整链接或邀请码"><button>进入游戏</button></form>
+<button id="retry" hidden>重新加载</button>
+<noscript>请用手机浏览器打开完整链接并启用 JavaScript。</noscript>
+</main>
+<script>
+(function(){
+'use strict';
+const el=id=>document.getElementById(id),form=el('mail'),bar=el('bar'),retry=el('retry'),input=el('link');
+let running=false;
+function show(a,b){el('info').textContent=a;el('detail').textContent=b}
+function enter(a,b){show(a,b);form.hidden=false;bar.hidden=true;retry.hidden=true;running=false}
+function read(v){const m=String(v).trim().match(/(?:#|^)([a-f0-9]{32})(?![a-f0-9])/i);return m&&m[1].toLowerCase()}
+function progress(p){bar.setAttribute('aria-valuenow',String(p));el('fill').style.width=p+'%'}
+function load(){return new Promise((ok,fail)=>{
+ const q=new XMLHttpRequest();q.open('GET','./play.bin',true);q.responseType='arraybuffer';q.timeout=75000;
+ q.onprogress=e=>{const p=Math.min(95,Math.round(96*e.loaded/(e.total||4441707)));progress(p);if(p>0)show('正在加载岛屿　'+p+'%','物理、数学、化学 · 共 15 座岛')};
+ q.onload=()=>q.status===200&&q.response&&q.response.byteLength>1024?ok(q.response):fail(new Error('download'));
+ q.onerror=q.ontimeout=q.onabort=()=>fail(new Error('network'));q.send()
+})}
+function unpack(buffer){
+ const v=new DataView(buffer),td=new TextDecoder(),n=v.getUint32(0);
+ const source=td.decode(new Uint8Array(buffer,4,n));let pos=4+n;
+ const html=source.replace(/@@ISLAND_ART@@/g,()=>{
+  const size=v.getUint32(pos);pos+=4;let b='';const a=new Uint8Array(buffer,pos,size);pos+=size;
+  for(let i=0;i<size;i+=16384)b+=String.fromCharCode.apply(null,a.subarray(i,i+16384));
+  return 'data:image/webp;base64,'+btoa(b)
+ });
+ if(pos!==buffer.byteLength||html.slice(0,15).toLowerCase()!=='<!doctype html>')throw Error('file');return html
+}
+async function run(code){
+ if(running)return;
+ if(!code){enter('凭邀请进入','用邀请人发来的完整链接打开，或粘贴在这里。');return}
+ if(!window.crypto||!window.crypto.subtle||!window.TextDecoder){
+   show('请在系统浏览器打开','复制完整链接，用 Safari 或 Chrome 访问。');return
+ }
+ running=true;form.hidden=true;retry.hidden=true;bar.hidden=false;progress(2);show('正在加载岛屿','物理、数学、化学 · 共 15 座岛');
+ let buf;
+ try{buf=await load()}catch(e){
+   show('游戏没有下载完','请检查网络后重试，或复制完整链接用浏览器打开。');bar.hidden=true;retry.hidden=false;running=false;return
+ }
+ try{
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(code.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
+  const source=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},key,new Uint8Array(buf,12));
+  progress(100);show('岛屿准备好了','马上进入游戏');
+  const html=unpack(source);document.open();document.write(html);document.close()
+ }catch(e){enter('请核对试玩链接','请复制包含 # 和后面字符的完整链接，重新粘贴。')}
+}
+form.onsubmit=e=>{e.preventDefault();const code=read(input.value);if(!code){enter('链接不完整','请复制含有 # 和后面字符的完整链接。');return}
+ input.value='';history.replaceState(null,'',location.pathname+'#'+code);run(code)};
+retry.onclick=()=>run(read(location.hash));
+window.addEventListener('hashchange',()=>run(read(location.hash)));
+run(read(location.hash))
+})();
+</script>
+</body>
+</html>
