@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff3d6">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>诗里有画 · 互动绘本</title>
+<style>
+*{box-sizing:border-box}html{background:#fbeccb;color:#3e3626}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 46% 22%,#fffcf2,#f9e8c5 78%,#eed29b);font-family:"PingFang SC",system-ui,sans-serif}
+main{width:min(92%,420px);padding:32px 12px;text-align:center}h1{font-family:"Songti SC",serif;font-size:34px;color:#254942;letter-spacing:.17em;margin:14px 0 9px .17em}#brand{display:flex;gap:12px;align-items:center;justify-content:center;color:#875a32;font-size:15px;letter-spacing:.28em;margin:0 0 2em;padding-left:.25em}#brand:before,#brand:after{content:"";width:30px;height:1px;background:#b88453}#info{font-size:16px;letter-spacing:.035em;margin:0 auto;font-weight:600;line-height:1.5}
+#bar{margin:15px auto 12px;height:7px;width:75%;background:#edd8ad;box-shadow:inset 0 1px 2px #96552028;border-radius:10px;overflow:hidden}#fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#539773,#196051);transition:width .27s}
+#detail{max-width:310px;margin:11px auto;color:#835b34;font-size:14px;line-height:1.63}svg{display:block;width:146px;margin:auto;filter:drop-shadow(0 5px 7px #7843141a)}svg .glow{transform-origin:112px 37px;animation:pulse 2.4s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.26)}}
+input,button{font:inherit;display:block;border:1px solid #cba261;border-radius:12px;padding:12px;text-align:center;color:#323e30;margin:14px auto;max-width:92%;font-size:16px;background:#fffaf0}input{width:290px}
+button{min-width:156px;background:#176857;color:#fff5cf;border-radius:40px;box-shadow:0 3px #0d483e;cursor:pointer;font-weight:700;letter-spacing:.12em}
+[hidden]{display:none!important}
+@media(max-height:500px){svg{width:72px}main{padding:10px}h1{font-size:25px;margin:6px 0}#brand{margin:0 auto 12px}}
+</style></head>
+<body>
+<main>
+<svg viewBox="0 0 168 135" fill="none" aria-hidden="true">
+<circle cx="84" cy="67" r="62" fill="#f8e9c6" stroke="#bc843d" stroke-width="1.5"/><circle cx="84" cy="67" r="56" fill="#fff7dd" stroke="#d3a95b" stroke-width="1"/>
+<circle cx="112" cy="37" r="12" class="glow" fill="#efae45"/>
+<path d="M19 76Q47 66 64 37q21 15 30 33l20-14 40 26-53 17z" fill="#a3ac73"/><path d="M21 67l29-13-10 13 24-10 18 13 6-1 26-22 42 29-40 18-58-4z" fill="#618d76"/><path d="M6 74q39-13 78 4 30-17 78-4l-13 33q-36-12-65 5-31-17-66-6Z" fill="#ffedb9" stroke="#175447" stroke-width="4" stroke-linejoin="round"/>
+<path d="M84 78v31m-66-27Q46 77 73 88m22 0q23-11 56-7m-130 11q26-5 51 5m24 0q25-12 52-6" stroke="#c38b39" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M62 23q4-8 7-2 4-7 10-7M87 32q4-7 7-2 3-6 8-5" stroke="#734621" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<h1>诗里有画</h1><p id="brand">古诗词互动绘本</p>
+<section aria-live="polite"><p id="info">正在展卷</p><div id="bar" hidden role="progressbar" aria-label="加载绘本" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div><p id="detail"></p></section>
+<form hidden id="mail" autocomplete="off"><input type="password" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" id="link" aria-label="完整邀请链接或邀请码" placeholder="粘贴完整链接或邀请码"><button type="submit">打开绘本</button></form>
+<button id="retry" hidden>重新加载</button>
+<noscript>请在系统浏览器中启用 JavaScript 并打开完整链接。</noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id),form=el('mail'),bar=el('bar'),retry=el('retry'),input=el('link');
+let loading=false,repeat='';
+function show(a,b){el('info').textContent=a;el('detail').textContent=b}
+function enter(a,b){show(a,b);form.hidden=false;bar.hidden=true;retry.hidden=true;loading=false}
+function read(s){const m=String(s).trim().match(/(?:#|^)([a-f0-9]{32})(?![a-f0-9])/i);return m&&m[1].toLowerCase()}
+function progress(n){bar.setAttribute('aria-valuenow',String(n));el('fill').style.width=n+'%'}
+function getData(){
+ return new Promise((ok,fail)=>{
+  const q=new XMLHttpRequest();q.open('GET','./play.bin',true);q.responseType='arraybuffer';q.timeout=85000;
+  q.onprogress=e=>{let p=Math.max(2,Math.min(98,Math.round(e.loaded/(e.total||2180240)*98)));progress(p);show('正在展卷 · '+p+'%','建议打开声音，听听画里的人在说什么。')};
+  q.onload=()=>q.status===200&&q.response&&q.response.byteLength===2180240?ok(q.response):fail(Error('download'));
+  q.onerror=q.ontimeout=q.onabort=()=>fail(Error('network'));q.send()
+ })
+}
+function expand(buf){
+ const view=new DataView(buf),len=view.getUint32(0),template=new TextDecoder().decode(new Uint8Array(buf,4,len));let offset=4+len;
+ const code=template.replace(/@@MEDIA_HERE@@/g,()=>{
+  const size=view.getUint32(offset);offset+=4;let b='';const bytes=new Uint8Array(buf,offset,size);offset+=size;
+  for(let j=0;j<size;j+=16384)b+=String.fromCharCode.apply(null,bytes.subarray(j,j+16384));
+  return btoa(b)
+ });
+ if(offset!==buf.byteLength||!code.startsWith('<!doctype html>'))throw Error('format');
+ return code
+}
+async function run(code){
+ if(loading)return;
+ if(!code){enter('凭邀请打开','请粘贴完整链接，或长按识别邀请卡。');return}
+ if(!window.crypto||!window.crypto.subtle||!window.TextDecoder||!window.TextEncoder){show('请在系统浏览器打开','复制完整链接到手机浏览器里再试一次。');return}
+ repeat=code;loading=true;form.hidden=true;retry.hidden=true;bar.hidden=false;progress(2);show('正在展卷','建议打开声音，听听画里的人在说什么。');
+ let pack;
+ try{pack=await getData()}catch(_){show('还没加载完','请检查网络后重试，或复制完整链接到系统浏览器打开。');bar.hidden=true;retry.hidden=false;loading=false;return}
+ try{
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(code.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
+  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(pack,0,12),additionalData:new TextEncoder().encode('book-1/play')},key,new Uint8Array(pack,12));
+  const html=expand(clear);progress(100);show('画卷已展开','马上进入绘本');
+  if(location.hash!=='#'+code)history.replaceState(null,'',location.pathname+'#'+code);
+  document.open();document.write(html);document.close()
+ }catch(_){enter('请核对邀请链接','请复制包含 # 和后面所有字符的完整链接。')}
+}
+form.onsubmit=e=>{e.preventDefault();const code=read(input.value);input.value='';if(!code){enter('链接不完整','请复制包含 # 和后面所有字符的完整链接。');return}run(code)};
+retry.onclick=()=>run(repeat||read(location.hash));
+window.addEventListener('hashchange',()=>run(read(location.hash)));
+run(read(location.hash))
+})();
+</script></body></html>
